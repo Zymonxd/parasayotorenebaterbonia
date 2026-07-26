@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fill in the Blank</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899);
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:650px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:20px;
+}
+
+.question{
+    font-size:1.5rem;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    text-align:center;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#message{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+video{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:black;
+    z-index:999;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Fill in the Blank</h1>
+
+    <div class="question">
+        Jose Rizal is our national <strong>______</strong>.
+    </div>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="Type your answer here..."
+    >
+
+    <br>
+
+    <button onclick="checkAnswer()">Submit</button>
+
+    <div id="message"></div>
+</div>
+
+<video id="video" controls>
+    <source src="video2.mp4" type="video/mp4">
+</video>
+
+<script>
+const input = document.getElementById("answer");
+const message = document.getElementById("message");
+const video = document.getElementById("video");
+
+function checkAnswer(){
+
+    let answer = input.value.trim().toLowerCase();
+
+    if(answer === "hero"){
+        message.style.color = "#90EE90";
+        message.innerHTML = "✅ Correct!";
+
+        video.style.display = "block";
+        video.currentTime = 0;
+
+        video.play().catch(() => {
+            alert("Autoplay was blocked. Tap the video to play.");
+        });
+
+    }else{
+        message.style.color = "#FFD700";
+        message.innerHTML = "❌ Incorrect. Try again!";
+    }
+}
+
+video.onended = function(){
+    video.style.display = "none";
+};
+</script>
+
+</body>
+</html>
